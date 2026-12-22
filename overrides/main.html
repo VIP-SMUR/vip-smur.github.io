@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {{ super() }}
+  {% set presentations = {
+    "26fa-mobility/": ("Mobility-PEI", "9L_h2vTYo1E"),
+    "26fa-pluginsolar/": ("Plug-in Solar", "brQdyCwjwt8"),
+    "26fa-medialaxis/": ("Medial Axis", "GPjGU4G5_hM"),
+    "26fa-worldmodels/": ("World Models", "5-7abyn2lMY")
+  } %}
+  {% if page and page.url in presentations %}
+    {% set project, video = presentations[page.url] %}
+    {% if video not in page.content %}
+      <h2 id="fall-2026-presentation">Final presentation</h2>
+      <a href="https://www.youtube.com/watch?v={{ video }}" target="_blank" rel="noopener noreferrer">
+        <img src="https://img.youtube.com/vi/{{ video }}/maxresdefault.jpg"
+             alt="Watch the {{ project }} Fall 2026 final presentation on YouTube"
+             width="480" height="270" loading="lazy" class="off-glb">
+      </a>
+    {% endif %}
+  {% endif %}
+{% endblock %}
